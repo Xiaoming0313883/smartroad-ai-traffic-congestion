@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+*.env
+!*.env.example
+
+# Course & Internal Team Strategy PDFs (keep private on local machine)
+Group_Assignment_5_Members.pdf
+ML Project Questions*.pdf
+ML Project Rubrics*.pdf
+SAIA2113_VANET_Project_Guide_and_Task_Division.pdf
+
+# Large Raw Dataset (download from Kaggle; models & unseen demo_samples.csv are tracked)
+vanet_traffic_data.csv
+data/processed/
+
+# Python / Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

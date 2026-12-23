@@ -1,0 +1,180 @@
+{
+  "selected_model": "Logistic Regression",
+  "target_column": "label",
+  "class_order": [
+    "Free-flow",
+    "Moderate",
+    "Heavy",
+    "Gridlock"
+  ],
+  "excluded_columns": [
+    "timestamp",
+    "road_segment_id",
+    "channel_busy_ratio_pct",
+    "msg_rate_hz",
+    "avg_comm_delay_ms",
+    "rssi_dbm",
+    "packet_loss_pct",
+    "speed_density_ratio",
+    "congestion_pressure",
+    "wireless_congestion_intensity",
+    "throughput_per_queued_vehicle",
+    "acceleration_directionality",
+    "weather_factor"
+  ],
+  "features": [
+    "avg_speed_kmph",
+    "density_veh_per_km",
+    "avg_wait_time_s",
+    "occupancy_pct",
+    "flow_veh_per_hr",
+    "queue_length_veh",
+    "avg_accel_ms2",
+    "heading_deg",
+    "signal_state_num",
+    "incident_num",
+    "temp_c",
+    "visibility_km",
+    "rain_intensity_mmph"
+  ],
+  "feature_metadata": {
+    "avg_speed_kmph": {
+      "group": "Traffic Flow",
+      "unit": "km/h",
+      "hard_min": 0.0,
+      "hard_max": 160.0
+    },
+    "density_veh_per_km": {
+      "group": "Traffic Flow",
+      "unit": "veh/km",
+      "hard_min": 0.0,
+      "hard_max": 250.0
+    },
+    "avg_wait_time_s": {
+      "group": "Traffic Flow",
+      "unit": "s",
+      "hard_min": 0.0,
+      "hard_max": 600.0
+    },
+    "occupancy_pct": {
+      "group": "Traffic Flow",
+      "unit": "%",
+      "hard_min": 0.0,
+      "hard_max": 100.0
+    },
+    "flow_veh_per_hr": {
+      "group": "Traffic Flow",
+      "unit": "veh/hr",
+      "hard_min": 0.0,
+      "hard_max": 4000.0
+    },
+    "queue_length_veh": {
+      "group": "Traffic Flow",
+      "unit": "veh",
+      "hard_min": 0.0,
+      "hard_max": 200.0
+    },
+    "avg_accel_ms2": {
+      "group": "Vehicle Movement",
+      "unit": "m/s^2",
+      "hard_min": -6.0,
+      "hard_max": 6.0
+    },
+    "heading_deg": {
+      "group": "Vehicle Movement",
+      "unit": "deg",
+      "hard_min": -360.0,
+      "hard_max": 360.0
+    },
+    "signal_state_num": {
+      "group": "Control & Incidents",
+      "unit": "index",
+      "hard_min": 0.0,
+      "hard_max": 5.0
+    },
+    "incident_num": {
+      "group": "Control & Incidents",
+      "unit": "index",
+      "hard_min": 0.0,
+      "hard_max": 5.0
+    },
+    "temp_c": {
+      "group": "Weather",
+      "unit": "C",
+      "hard_min": -10.0,
+      "hard_max": 50.0
+    },
+    "visibility_km": {
+      "group": "Weather",
+      "unit": "km",
+      "hard_min": 0.0,
+      "hard_max": 30.0
+    },
+    "rain_intensity_mmph": {
+      "group": "Weather",
+      "unit": "mm/h",
+      "hard_min": 0.0,
+      "hard_max": 100.0
+    }
+  },
+  "train_min": {
+    "avg_speed_kmph": 1.03,
+    "density_veh_per_km": 1.76,
+    "avg_wait_time_s": 0.0,
+    "occupancy_pct": 1.58,
+    "flow_veh_per_hr": 41.12,
+    "queue_length_veh": 0.0,
+    "avg_accel_ms2": -1.36,
+    "heading_deg": -16.88,
+    "signal_state_num": 0.754,
+    "incident_num": 0.0,
+    "temp_c": 21.89,
+    "visibility_km": 0.55,
+    "rain_intensity_mmph": 0.0
+  },
+  "train_median": {
+    "avg_speed_kmph": 43.7,
+    "density_veh_per_km": 31.9,
+    "avg_wait_time_s": 21.94,
+    "occupancy_pct": 41.63,
+    "flow_veh_per_hr": 1474.3,
+    "queue_length_veh": 11.03,
+    "avg_accel_ms2": 0.348,
+    "heading_deg": 173.74,
+    "signal_state_num": 2.039,
+    "incident_num": 0.533,
+    "temp_c": 26.73,
+    "visibility_km": 5.74,
+    "rain_intensity_mmph": 2.26
+  },
+  "train_mean": {
+    "avg_speed_kmph": 40.1093,
+    "density_veh_per_km": 42.5338,
+    "avg_wait_time_s": 41.4987,
+    "occupancy_pct": 48.6303,
+    "flow_veh_per_hr": 1217.3637,
+    "queue_length_veh": 20.6,
+    "avg_accel_ms2": 0.0878,
+    "heading_deg": 141.3797,
+    "signal_state_num": 2.3188,
+    "incident_num": 0.759,
+    "temp_c": 26.6799,
+    "visibility_km": 5.528,
+    "rain_intensity_mmph": 3.6332
+  },
+  "train_max": {
+    "avg_speed_kmph": 77.97,
+    "density_veh_per_km": 101.2,
+    "avg_wait_time_s": 137.87,
+    "occupancy_pct": 100.0,
+    "flow_veh_per_hr": 2153.18,
+    "queue_length_veh": 72.99,
+    "avg_accel_ms2": 1.153,
+    "heading_deg": 286.75,
+    "signal_state_num": 4.27,
+    "incident_num": 2.206,
+    "temp_c": 31.43,
+    "visibility_km": 11.85,
+    "rain_intensity_mmph": 12.6
+  }
+}
