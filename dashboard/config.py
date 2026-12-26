@@ -66,8 +66,8 @@ def load_settings() -> AppSettings:
     if ENV_PATH.exists():
         load_dotenv(ENV_PATH, override=True)
     return AppSettings(
-        app_title=_get_setting("APP_TITLE", "SmartRoad AI | Traffic Congestion Command Center"),
-        app_subtitle=_get_setting("APP_SUBTITLE", "Real-Time Roadside & Weather Congestion Intelligence (SAIA 2113)"),
+        app_title=_get_setting("APP_TITLE", "Road Traffic Congestion Classification System"),
+        app_subtitle=_get_setting("APP_SUBTITLE", "Roadside Traffic, Intersection Control & Weather Analysis Dashboard (SAIA 2113)"),
         port=int(_get_setting("STREAMLIT_SERVER_PORT", "8501")),
         host=_get_setting("STREAMLIT_SERVER_ADDRESS", "127.0.0.1"),
         headless=_as_bool(_get_setting("STREAMLIT_SERVER_HEADLESS", "true"), True),
