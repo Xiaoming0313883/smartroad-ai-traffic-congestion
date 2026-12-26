@@ -705,20 +705,18 @@ if nav_page == "Single-Segment Simulator":
                     f"{b_txt}</span></div>"
                 )
 
-            st.markdown(
-                f"""
-<div class="pred-card" style="background:{st_info['bg']};border:1px solid {st_info['border']};border-left:5px solid {st_info['chart']};">
-    <div class="pred-meta">Model Prediction • {active_model_name} • {latency_ms:.2f} ms</div>
-    <div class="pred-title" style="color:{st_info['color']};">
-        {st_info['icon']} {pred_class} &nbsp;<span style="font-size:1.05rem;font-weight:600;color:#334155;">({top_conf*100:.2f}% confidence)</span>
-    </div>
-    <div style="font-size:0.85rem;font-weight:700;color:#334155;">{st_info['headline']}</div>
-    {truth_html}
-    <div class="pred-advice"><strong>Recommended Traffic Control Action:</strong> {st_info['action']}</div>
-</div>
-""",
-                unsafe_allow_html=True,
-            )
+            pred_card_html = "".join([
+                f'<div class="pred-card" style="background:{st_info["bg"]};border:1px solid {st_info["border"]};border-left:5px solid {st_info["chart"]};">',
+                f'<div class="pred-meta">Model Prediction • {active_model_name} • {latency_ms:.2f} ms</div>',
+                f'<div class="pred-title" style="color:{st_info["color"]};">'
+                f'{st_info["icon"]} {pred_class} &nbsp;'
+                f'<span style="font-size:1.05rem;font-weight:600;color:#334155;">({top_conf*100:.2f}% confidence)</span></div>',
+                f'<div style="font-size:0.85rem;font-weight:700;color:#334155;">{st_info["headline"]}</div>',
+                truth_html,
+                f'<div class="pred-advice"><strong>Recommended Traffic Control Action:</strong> {st_info["action"]}</div>',
+                "</div>",
+            ])
+            st.markdown(pred_card_html, unsafe_allow_html=True)
 
             if top_conf < cfg.confidence_warn_threshold:
                 st.warning(
