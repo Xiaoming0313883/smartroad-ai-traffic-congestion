@@ -136,8 +136,15 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
             {"x": round(12.0 + frac * span_len, 1), "y": lane_ys[lane_i], "body": body_c, "glass": glass_c}
         )
 
-    # Dropped packet visual 'X' badges near the RSU coverage arc
-    drop_positions = [(220, 68), (262, 82), (318, 72), (364, 86), (242, 102), (344, 104)]
+    # Dropped packet visual 'X' badges placed symmetrically around the centered wave rings (cx=340, cy=111)
+    drop_positions = [
+        (296, 86),
+        (384, 86),
+        (296, 136),
+        (384, 136),
+        (340, 74),
+        (340, 148),
+    ]
     drop_svg = []
     for dx, dy in drop_positions[:drop_marks]:
         drop_svg.append(
