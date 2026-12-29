@@ -440,7 +440,6 @@ with st.sidebar:
     st.markdown(
         f"""
 - **Model File:** `{cfg.model_path.name}`
-- **Server:** `{cfg.host}:{cfg.port}`
 - **Confidence Alert:** `< {cfg.confidence_warn_threshold*100:.0f}%`
 - **Inputs:** `{len(FEATURES)} sensors (3 Road + 3 VANET)`
 """
@@ -459,7 +458,6 @@ if test_f1_val is not None:
     pills.append(f'<span class="pill">Test Macro-F1: {test_f1_val*100:.2f}%{test_n_txt}</span>')
 if broken_f1_val is not None:
     pills.append(f'<span class="pill">Broken-Sensor Avg F1: {broken_f1_val*100:.2f}%</span>')
-pills.append(f'<span class="pill">Port: {cfg.port}</span>')
 
 st.markdown(
     "".join([

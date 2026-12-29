@@ -304,8 +304,8 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
       <text x="52" y="45" font-size="8.5" font-weight="600" fill="#475569">Delay: {delay_ms:.1f} ms  •  Loss: {pkt_loss:.1f}% ({net_status})</text>
     </g>
 
-    <!-- Corridor Status Badge (Top Center-Right) -->
-    <g class="hover-target" data-tip="vanet" transform="translate(274, 14)">
+    <!-- Corridor Status Badge (Centered Horizontally at x=340) -->
+    <g class="hover-target" data-tip="vanet" transform="translate(268, 14)">
       <rect x="0" y="0" width="144" height="30" rx="5" fill="{net_bg}" stroke="{net_col}" stroke-width="1"/>
       <circle cx="14" cy="15" r="4.5" fill="{net_col}"/>
       <text x="25" y="13.5" font-size="8.3" font-weight="700" fill="{net_col}">V2X RADIO LINK</text>
@@ -429,11 +429,11 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
     return {{ el: g, x: c.x, y: c.y }};
   }});
 
-  // Animated concentric V2X wireless wave rings radiating from the RSU
+  // Animated concentric V2X wireless wave rings centered symmetrically in the scene & roadway
   const waves = [0.0, 0.33, 0.66].map((phase) => {{
     const circ = document.createElementNS(NS, "circle");
-    circ.setAttribute("cx", "290");
-    circ.setAttribute("cy", "60");
+    circ.setAttribute("cx", "340");
+    circ.setAttribute("cy", "111");
     circ.setAttribute("fill", "none");
     circ.setAttribute("stroke", NET_COLOR);
     circ.setAttribute("stroke-width", "1.4");
@@ -458,7 +458,7 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
       }}
       for (const w of waves) {{
         w.p = (w.p + dt * PULSE_SPEED * 0.45) % 1.0;
-        const r = 18 + w.p * 110;
+        const r = 14 + w.p * 86;
         const op = (1.0 - w.p) * 0.42;
         w.el.setAttribute("r", r.toFixed(1));
         w.el.setAttribute("opacity", op.toFixed(3));
