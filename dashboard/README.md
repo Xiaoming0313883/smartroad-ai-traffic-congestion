@@ -1,19 +1,17 @@
-# SmartRoad AI — Traffic Congestion Dashboard (SAIA 2113)
+# VANET Traffic Congestion Dashboard (SAIA 2113)
 
-Interactive Streamlit web application for real-time 4-class road traffic congestion inference (`Free-flow`, `Moderate`, `Heavy`, `Gridlock`) using the 13 roadside traffic, control, and weather features trained in `../VANET_Traffic_Congestion_ML_Pipeline.ipynb`.
+Classic light Streamlit web application powered by the single best model (**Random Forest**, `n_estimators=50`, `max_depth=5`) trained in `../ML_VANET_Traffic_Project.ipynb`, predicting 4-class road congestion (`Free-flow`, `Moderate`, `Heavy`, `Gridlock`) from **6 sensor inputs** (3 Road Traffic + 3 VANET Wireless Network).
 
 ## Configuration (`.env`)
-Edit `dashboard/.env` (or copy `.env.example` to `.env`) to customize:
+Edit `dashboard/.env` (or copy `.env.example` to `.env`):
 - `STREAMLIT_SERVER_PORT` (default `8501`)
 - `STREAMLIT_SERVER_ADDRESS` (default `127.0.0.1`)
-- `DEFAULT_MODEL_NAME` (`best`, `Logistic Regression`, `Random Forest`, `Decision Tree`, `Gaussian Naive Bayes`, or `k-NN`)
-- `ALLOW_MODEL_SWITCHING` (`true` / `false`)
-- `CONFIDENCE_WARN_THRESHOLD` (`0.70`)
+- `MODEL_PATH` (`../models/model.joblib`)
+- `CONFIDENCE_WARN_THRESHOLD` (`0.80`)
 
-## Installation & Execution
+## Run Locally
 ```powershell
 cd dashboard
 pip install -r requirements.txt
 python run.py
 ```
-*(Or directly with Streamlit: `streamlit run app.py`)*

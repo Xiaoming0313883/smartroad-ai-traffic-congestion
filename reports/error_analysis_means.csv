@@ -1,0 +1,7 @@
+actual,predicted,rows,avg_speed_kmph,density_veh_per_km,avg_wait_time_s,channel_busy_ratio_pct,avg_comm_delay_ms,packet_loss_pct
+Free-flow,Moderate,37,44.61,29.86,20.46,30.2,50.05,5.2
+Gridlock,Heavy,25,24.79,60.0,50.57,59.52,100.2,15.11
+Heavy,Gridlock,49,5.23,90.32,119.99,89.96,200.54,30.25
+Heavy,Moderate,34,44.54,30.28,20.46,30.1,49.92,5.03
+Moderate,Free-flow,77,69.67,10.27,5.21,10.35,19.7,0.5
+Moderate,Heavy,33,24.89,59.69,49.35,59.55,99.92,15.29

@@ -14,5 +14,5 @@ if __name__ == "__main__":
         "--server.headless", "true" if cfg.headless else "false",
         "--browser.gatherUsageStats", "false",
     ]
-    print(f"Starting {cfg.app_title} on http://{cfg.host}:{cfg.port} (default model: {cfg.default_model_name})")
+    print(f"Starting {cfg.app_title} on http://{cfg.host}:{cfg.port} (model: {cfg.model_path.name})")
     sys.exit(subprocess.call(cmd, cwd=str(app_file.parent)))

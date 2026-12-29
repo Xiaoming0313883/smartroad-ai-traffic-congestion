@@ -1,0 +1,4 @@
+Model,Normal F1,Broken sensor F1 (average),Broken sensor F1 (worst)
+Logistic Regression,0.9899,0.8758,0.8186
+Decision Tree,0.9899,0.844,0.3786
+Random Forest,0.9899,0.9899,0.9899

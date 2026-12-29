@@ -1,0 +1,5 @@
+label,avg_speed_kmph,density_veh_per_km,avg_wait_time_s,channel_busy_ratio_pct,avg_comm_delay_ms,packet_loss_pct
+Free-flow,69.88,10.09,5.08,10.1,20.14,0.52
+Moderate,45.15,29.93,20.01,29.94,49.95,5.01
+Heavy,24.95,60.12,50.43,60.1,100.55,15.07
+Gridlock,5.14,89.78,119.49,89.78,199.33,29.9

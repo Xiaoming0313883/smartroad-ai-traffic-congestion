@@ -1,0 +1,5 @@
+Input Set,Feature Count,CV Macro F1
+3 traffic inputs,3,0.9897
+3 VANET inputs,3,0.9897
+Our 6 inputs,6,0.9897
+All 24 inputs,24,0.9896

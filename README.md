@@ -1,18 +1,18 @@
-# SmartRoad AI — Traffic Congestion Intelligence
+# VANET Traffic Congestion Classification System (SAIA 2113)
 
-End-to-end Machine Learning classification pipeline and interactive **Streamlit** dashboard for predicting 4-class urban road traffic congestion (`Free-flow`, `Moderate`, `Heavy`, `Gridlock`) from 13 roadside traffic, vehicle control, and weather measurements.
+End-to-end Machine Learning classification pipeline and classic light **Streamlit** dashboard predicting 4-class road congestion (`Free-flow`, `Moderate`, `Heavy`, `Gridlock`) from **6 sensor inputs** (3 Road Traffic + 3 VANET Wireless Network) using the single best model (**Random Forest**, `n_estimators=50`, `max_depth=5`).
 
 ## Project Structure
-- `VANET_Traffic_Congestion_ML_Pipeline.ipynb` — End-to-end EDA, physical bound cleaning, leakage-free preprocessing (`70/15/15` stratified split), 5-model hyperparameter tuning (*Logistic Regression, Decision Tree, Random Forest, k-NN, Gaussian Naive Bayes*), independent test evaluation, and error analysis.
-- `dashboard/` — Standalone Streamlit web application (`dashboard/app.py`) with `.env` configuration (`dashboard/.env.example`) and launcher (`dashboard/run.py`).
-- `models/` — Exported `scikit-learn` inference pipelines (`*.joblib`) and `feature_schema.json`.
-- `data/demo_samples.csv` — 20 held-out unseen Test-set observations (5 per congestion state) for live verification.
-- `reports/` — Validation & Test metrics CSVs and diagnostic figures.
+- `ML_VANET_Traffic_Project.ipynb` — Complete EDA, preprocessing (`avg_wait_time_s` clipped `>= 0`, stratified `70/15/15` split), 3-model tuning (*Logistic Regression, Decision Tree, Random Forest*), Broken Sensor Robustness validation test, independent test evaluation, and error analysis.
+- `dashboard/` — Standalone classic light Streamlit application (`dashboard/app.py`), interactive top-down Road & VANET RSU scene (`dashboard/traffic_scene.py`), `.env` configuration (`dashboard/.env.example`), and launcher (`dashboard/run.py`).
+- `models/` — Exported single production model (`model.joblib`, `101 KB`) and 6-feature schema (`feature_schema.json`).
+- `data/demo_samples.csv` — 20 unseen held-out Test-set observations for live verification.
+- `reports/` — Live CSV results (`validation_comparison.csv`, `test_results.csv`, `broken_sensor_results.csv`, `ablation_results.csv`, `train_class_means.csv`, `error_analysis_means.csv`, `error_summary.csv`) and notebook figures (`fig1_classes.png` – `fig5_confusion_matrix.png`).
 
 ## Dataset Source
 - **VANET Traffic Congestion Dataset** (Kaggle / UCI Machine Learning):  
   https://www.kaggle.com/datasets/ucimachinelearning/vanet-traffic-congestion-dataset  
-  Place `vanet_traffic_data.csv` in the project root if re-running the training notebook.
+  Place `vanet_traffic_data.csv` in the project root if re-running `ML_VANET_Traffic_Project.ipynb`.
 
 ## Local Quick Start
 ```bash
@@ -24,4 +24,3 @@ python dashboard/run.py
 ## Streamlit Community Cloud Deployment
 - **Main file path:** `dashboard/app.py`
 - **Python version:** `3.13` (`runtime.txt`)
-- *(Optional)* Add custom environment variables from `dashboard/.env.example` in **App Settings → Secrets**.

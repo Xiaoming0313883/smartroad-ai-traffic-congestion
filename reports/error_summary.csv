@@ -1,0 +1,4 @@
+metric,value
+test_rows,29358.0
+wrong_rows,255.0
+error_rate_pct,0.87
