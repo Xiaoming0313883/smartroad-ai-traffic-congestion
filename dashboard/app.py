@@ -17,55 +17,42 @@ cfg: AppSettings = load_settings()
 
 st.set_page_config(
     page_title=cfg.app_title,
-    page_icon="🚦",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ==============================================================================
-# CLASSIC LIGHT VISUAL THEME & SEMANTIC CONSTANTS
+# CLASSIC EDITORIAL THEME & MUTED SEMANTIC PALETTE (ZERO EMOJIS)
 # ==============================================================================
 CLASS_ORDER = ["Free-flow", "Moderate", "Heavy", "Gridlock"]
 
 STATE_STYLE = {
     "Free-flow": {
-        "color": "#15803d",
-        "chart": "#16a34a",
-        "fill": "rgba(22, 163, 74, 0.16)",
-        "bg": "#f0fdf4",
-        "border": "#86efac",
-        "icon": "🟢",
-        "headline": "Free-Flow Traffic Condition",
+        "color": "#2F6652",
+        "chart": "#3D6B59",
+        "fill": "rgba(61, 107, 89, 0.14)",
+        "headline": "Free-flow traffic condition",
         "action": "Road is clear. Maintain standard signal timing — no action needed.",
     },
     "Moderate": {
-        "color": "#b45309",
-        "chart": "#d97706",
-        "fill": "rgba(217, 119, 6, 0.16)",
-        "bg": "#fffbeb",
-        "border": "#fcd34d",
-        "icon": "🟡",
-        "headline": "Moderate Traffic Volume",
+        "color": "#8F6A24",
+        "chart": "#A68438",
+        "fill": "rgba(166, 132, 56, 0.14)",
+        "headline": "Moderate traffic volume",
         "action": "Traffic is building up. Keep monitoring corridor volume and signal queues.",
     },
     "Heavy": {
-        "color": "#c2410c",
-        "chart": "#ea580c",
-        "fill": "rgba(234, 88, 12, 0.16)",
-        "bg": "#fff7ed",
-        "border": "#fdba74",
-        "icon": "🟠",
-        "headline": "Heavy Traffic Congestion",
+        "color": "#9C5430",
+        "chart": "#B36A3E",
+        "fill": "rgba(179, 106, 62, 0.14)",
+        "headline": "Heavy traffic congestion",
         "action": "Expect delays. Consider another route and prioritize green-wave timing.",
     },
     "Gridlock": {
-        "color": "#b91c1c",
-        "chart": "#dc2626",
-        "fill": "rgba(220, 38, 38, 0.16)",
-        "bg": "#fef2f2",
-        "border": "#fca5a5",
-        "icon": "🔴",
-        "headline": "Severe Gridlock Saturation",
+        "color": "#963434",
+        "chart": "#9E3B3B",
+        "fill": "rgba(158, 59, 59, 0.14)",
+        "headline": "Severe gridlock saturation",
         "action": "Traffic is almost stopped. Avoid this road and trigger upstream rerouting alerts.",
     },
 }
@@ -110,141 +97,140 @@ st.markdown(
     """
 <style>
     .stApp {
-        background-color: #f8fafc;
+        background-color: #FAF9F6;
+        color: #1C2430;
     }
     .block-container {
-        padding-top: 2.8rem;
+        padding-top: 2.5rem;
         padding-bottom: 2.2rem;
-        max-width: 1420px;
+        max-width: 1380px;
     }
     section[data-testid="stSidebar"] {
-        background-color: #ffffff;
-        border-right: 1px solid #e2e8f0;
+        background-color: #F2EFE9;
+        border-right: 1px solid #DDD6C8;
     }
-    /* Classic Card Styling for Input '?' Hover Explanation Tooltips */
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] h4 {
+        color: #1C2430;
+        font-weight: 600;
+    }
+    /* Classic Input '?' Hover Explanation Card */
     [data-testid="stTooltipContent"] {
-        background-color: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #94a3b8 !important;
-        border-top: 3px solid #1e3a8a !important;
-        border-radius: 8px !important;
-        padding: 10px 13px !important;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+        background-color: #FFFFFF !important;
+        color: #1C2430 !important;
+        border: 1px solid #C4BBA9 !important;
+        border-top: 2px solid #2C3E50 !important;
+        border-radius: 4px !important;
+        padding: 10px 12px !important;
+        box-shadow: 0 4px 14px rgba(28, 36, 48, 0.12) !important;
         max-width: 320px !important;
         font-size: 0.82rem !important;
         line-height: 1.45 !important;
     }
     [data-testid="stTooltipContent"] p {
-        color: #1e293b !important;
+        color: #2B3440 !important;
         margin-bottom: 5px !important;
     }
     [data-testid="stTooltipContent"] strong {
-        color: #1e3a8a !important;
+        color: #1C2430 !important;
     }
     [data-testid="stTooltipContent"] code {
-        background-color: #f1f5f9 !important;
-        color: #0f172a !important;
+        background-color: #F2EFE9 !important;
+        color: #1C2430 !important;
         padding: 1px 4px !important;
-        border-radius: 4px !important;
+        border-radius: 3px !important;
     }
     [data-testid="stTooltipHoverTarget"] svg {
-        color: #1e3a8a !important;
-        opacity: 0.85;
+        color: #5A6473 !important;
     }
-    [data-testid="stTooltipHoverTarget"]:hover svg {
-        opacity: 1.0;
-    }
-    .classic-header {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-top: 4px solid #1e3a8a;
-        border-radius: 8px;
-        padding: 18px 22px;
-        margin-bottom: 16px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    .page-header {
+        background: #FFFFFF;
+        border: 1px solid #DDD6C8;
+        border-radius: 4px;
+        padding: 18px 22px 15px 22px;
+        margin-bottom: 18px;
     }
     .header-title {
-        font-size: 1.55rem;
+        font-size: 1.5rem;
         font-weight: 700;
-        color: #0f172a;
+        color: #1C2430;
         margin: 0 0 4px 0;
         line-height: 1.25;
+        letter-spacing: -0.01em;
     }
     .header-sub {
-        font-size: 0.92rem;
-        color: #475569;
-        margin: 0 0 12px 0;
+        font-size: 0.9rem;
+        color: #5A6473;
+        margin: 0 0 10px 0;
     }
-    .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
+    .header-meta {
+        font-size: 0.81rem;
+        color: #4B5563;
+        border-top: 1px solid #EAE5DC;
+        padding-top: 9px;
     }
-    .pill {
-        background: #f1f5f9;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 3px 10px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: #334155;
-    }
-    .pill-primary {
-        background: #eff6ff;
-        border-color: #bfdbfe;
-        color: #1e3a8a;
+    .header-meta strong {
+        color: #1C2430;
     }
     [data-testid="stVerticalBlockBorderWrapper"] {
-        background: #ffffff;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 8px !important;
+        background: #FFFFFF;
+        border: 1px solid #DDD6C8 !important;
+        border-radius: 4px !important;
         padding: 4px 6px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .section-header {
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: #1e3a8a;
-        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #1C2430;
+        border-bottom: 1px solid #EAE5DC;
         padding-bottom: 6px;
         margin-bottom: 10px;
     }
     .pred-card {
-        border-radius: 8px;
+        background: #FFFFFF;
+        border: 1px solid #DDD6C8;
+        border-radius: 4px;
         padding: 16px 18px;
         margin-bottom: 12px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .pred-meta {
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        color: #475569;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #5A6473;
+        margin-bottom: 2px;
     }
     .pred-title {
-        font-size: 1.75rem;
-        font-weight: 800;
-        margin: 4px 0 2px 0;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 2px 0 3px 0;
         line-height: 1.2;
     }
     .pred-advice {
-        font-size: 0.88rem;
-        color: #1e293b;
-        margin-top: 8px;
-        padding-top: 8px;
-        border-top: 1px solid rgba(15, 23, 42, 0.1);
+        font-size: 0.87rem;
+        color: #2B3440;
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 1px solid #EAE5DC;
     }
     .model-badge-box {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-left: 3.5px solid #1e3a8a;
-        border-radius: 6px;
+        background: #FFFFFF;
+        border: 1px solid #DDD6C8;
+        border-radius: 4px;
         padding: 10px 12px;
         font-size: 0.82rem;
-        color: #1e293b;
+        color: #1C2430;
+    }
+    .truth-tag {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #F2EFE9;
+        border: 1px solid #D3CCC0;
+        color: #1C2430;
     }
 </style>
 """,
@@ -319,7 +305,7 @@ FEAT_META: dict = schema.get(
 )
 best_params = schema.get("best_params", {})
 
-# Extract live metrics strictly from CSV files (no hardcoded numbers)
+# Extract live metrics strictly from CSV files
 test_f1_val = None
 if nb_data["test_results"] is not None and "Model" in nb_data["test_results"].columns:
     row_m = nb_data["test_results"].loc[nb_data["test_results"]["Model"] == model_name]
@@ -399,11 +385,11 @@ def on_manual_widget_change(feat_name: str):
 
 
 # ==============================================================================
-# SIDEBAR NAVIGATION (USING NATIVE STREAMLIT << / >> TOGGLE)
+# SIDEBAR NAVIGATION (NATIVE STREAMLIT << / >> TOGGLE, NO EMOJIS)
 # ==============================================================================
 with st.sidebar:
-    st.markdown("### 🚦 VANET Traffic System")
-    st.caption("SAIA 2113 • Machine Learning Project")
+    st.markdown("### VANET Traffic System")
+    st.caption("SAIA 2113 — Machine Learning Project")
 
     nav_page = st.radio(
         "Section",
@@ -427,9 +413,9 @@ with st.sidebar:
     st.markdown(
         "".join([
             '<div class="model-badge-box">',
-            f'<div style="font-weight:800;color:#1e3a8a;font-size:0.92rem;">🌲 {model_name}</div>',
-            f'<div style="font-size:0.76rem;color:#475569;margin-top:3px;">{param_summary}</div>' if param_summary else "",
-            f'<div style="font-size:0.78rem;margin-top:6px;">{metrics_html}</div>' if metrics_html else "",
+            f'<div style="font-weight:700;color:#1C2430;font-size:0.9rem;">{model_name}</div>',
+            f'<div style="font-size:0.76rem;color:#5A6473;margin-top:2px;">{param_summary}</div>' if param_summary else "",
+            f'<div style="font-size:0.78rem;margin-top:6px;color:#2B3440;">{metrics_html}</div>' if metrics_html else "",
             "</div>",
         ]),
         unsafe_allow_html=True,
@@ -441,30 +427,30 @@ with st.sidebar:
         f"""
 - **Model File:** `{cfg.model_path.name}`
 - **Confidence Alert:** `< {cfg.confidence_warn_threshold*100:.0f}%`
-- **Inputs:** `{len(FEATURES)} sensors (3 Road + 3 VANET)`
+- **Inputs:** `{len(FEATURES)} sensors (3 Road, 3 VANET)`
 """
     )
 
 
 # ==============================================================================
-# CLASSIC ACADEMIC HEADER (NO NOTEBOOK KICKER LINE)
+# CLASSIC EDITORIAL HEADER (PLAIN INLINE METADATA, NO PILLS OR EMOJIS)
 # ==============================================================================
-pills = [
-    f'<span class="pill pill-primary">Production Model: {model_name}</span>',
-    f'<span class="pill">{len(FEATURES)} Sensors (3 Road + 3 VANET)</span>',
+meta_parts = [
+    f"<strong>Model:</strong> {model_name}",
+    f"<strong>Inputs:</strong> {len(FEATURES)} sensors (3 Road, 3 VANET)",
 ]
 if test_f1_val is not None:
     test_n_txt = f" (N = {int(err_meta['test_rows']):,})" if "test_rows" in err_meta else ""
-    pills.append(f'<span class="pill">Test Macro-F1: {test_f1_val*100:.2f}%{test_n_txt}</span>')
+    meta_parts.append(f"<strong>Test Macro-F1:</strong> {test_f1_val*100:.2f}%{test_n_txt}")
 if broken_f1_val is not None:
-    pills.append(f'<span class="pill">Broken-Sensor Avg F1: {broken_f1_val*100:.2f}%</span>')
+    meta_parts.append(f"<strong>Broken-Sensor Avg F1:</strong> {broken_f1_val*100:.2f}%")
 
 st.markdown(
     "".join([
-        '<div class="classic-header">',
+        '<div class="page-header">',
         f'<div class="header-title">{cfg.app_title}</div>',
         f'<div class="header-sub">{cfg.app_subtitle}</div>',
-        f'<div class="pill-row">{"".join(pills)}</div>',
+        f'<div class="header-meta">{" &nbsp;&middot;&nbsp; ".join(meta_parts)}</div>',
         "</div>",
     ]),
     unsafe_allow_html=True,
@@ -481,8 +467,7 @@ if nav_page == "Single-Segment Simulator":
         for idx_c, cls_name in enumerate(CLASS_ORDER):
             sub_cls = demo_df[demo_df["label"] == cls_name]
             if len(sub_cls) > 0:
-                icon_c = STATE_STYLE[cls_name]["icon"]
-                if pcols[idx_c].button(f"{icon_c} {cls_name}", width="stretch"):
+                if pcols[idx_c].button(cls_name, width="stretch"):
                     pick = sub_cls.sample(1).iloc[0]
                     apply_preset_row(pick.to_dict(), cls_name, f"Unseen Test Row ({cls_name})")
                     st.rerun()
@@ -501,10 +486,10 @@ if nav_page == "Single-Segment Simulator":
     # ---- LEFT: 6 CLEAN INPUTS (3 ROAD TRAFFIC + 3 VANET WIRELESS) ----
     with left_col:
         groups = [
-            ("1. Road Traffic Sensors (3 Inputs)", [
+            ("Road Traffic Sensors (3 Inputs)", [
                 "avg_speed_kmph", "density_veh_per_km", "avg_wait_time_s",
             ]),
-            ("2. VANET Wireless Network Sensors (3 Inputs)", [
+            ("VANET Wireless Network Sensors (3 Inputs)", [
                 "channel_busy_ratio_pct", "avg_comm_delay_ms", "packet_loss_pct",
             ]),
         ]
@@ -539,7 +524,7 @@ if nav_page == "Single-Segment Simulator":
         if nb_data["train_means"] is not None:
             with st.container(border=True):
                 st.markdown(
-                    '<div class="section-header">Training Class Averages (from train_class_means.csv)</div>',
+                    '<div class="section-header">Training Class Averages (train_class_means.csv)</div>',
                     unsafe_allow_html=True,
                 )
                 ref_df = nb_data["train_means"].copy()
@@ -553,14 +538,14 @@ if nav_page == "Single-Segment Simulator":
 
         with st.container(border=True):
             st.markdown(
-                '<div class="section-header">Virtual Road &amp; VANET Condition Preview (Based on 6 Inputs — Hover to Inspect)</div>',
+                '<div class="section-header">Virtual Road &amp; VANET Condition Preview (Hover to Inspect)</div>',
                 unsafe_allow_html=True,
             )
             scene_html = build_traffic_scene_html(current_vals, TRAIN_MIN, TRAIN_MAX)
             components.html(scene_html, height=305, scrolling=False)
 
         if hard_errors:
-            st.error("### Input Validation Blocked Model Inference\n" + "\n".join(f"- {e}" for e in hard_errors))
+            st.error("Input Validation Blocked Model Inference:\n" + "\n".join(f"- {e}" for e in hard_errors))
         else:
             X_single = pd.DataFrame([current_vals])[FEATURES]
             t0 = time.perf_counter()
@@ -576,23 +561,20 @@ if nav_page == "Single-Segment Simulator":
             truth_html = ""
             if st.session_state.preset_truth is not None:
                 matched = st.session_state.preset_truth == pred_class
-                b_col = "#15803d" if matched else "#b91c1c"
-                b_bg = "#dcfce7" if matched else "#fee2e2"
-                b_txt = "✓ Matches Held-Out Test Label" if matched else f"✗ Held-Out Test Label: {st.session_state.preset_truth}"
-                truth_html = (
-                    f'<div style="margin-top:6px;"><span style="display:inline-block;white-space:nowrap;'
-                    f'background:{b_bg};border:1px solid {b_col};color:{b_col};'
-                    f'padding:2px 10px;border-radius:999px;font-size:0.74rem;font-weight:700;">'
-                    f"{b_txt}</span></div>"
+                b_txt = (
+                    "Matches held-out test label"
+                    if matched
+                    else f"Held-out test label: {st.session_state.preset_truth}"
                 )
+                truth_html = f'<div><span class="truth-tag">{b_txt}</span></div>'
 
             pred_card_html = "".join([
-                f'<div class="pred-card" style="background:{st_info["bg"]};border:1px solid {st_info["border"]};border-left:5px solid {st_info["chart"]};">',
-                f'<div class="pred-meta">Model Prediction • {model_name} • {latency_ms:.2f} ms</div>',
+                f'<div class="pred-card" style="border-left:4px solid {st_info["chart"]};">',
+                f'<div class="pred-meta">Model Prediction &middot; {model_name} &middot; {latency_ms:.2f} ms</div>',
                 f'<div class="pred-title" style="color:{st_info["color"]};">'
-                f'{st_info["icon"]} {pred_class} &nbsp;'
-                f'<span style="font-size:1.05rem;font-weight:600;color:#334155;">({top_conf*100:.2f}% confidence)</span></div>',
-                f'<div style="font-size:0.85rem;font-weight:700;color:#334155;">{st_info["headline"]}</div>',
+                f'{pred_class} &nbsp;'
+                f'<span style="font-size:1.0rem;font-weight:500;color:#4B5563;">({top_conf*100:.2f}% confidence)</span></div>',
+                f'<div style="font-size:0.85rem;color:#5A6473;">{st_info["headline"]}</div>',
                 truth_html,
                 f'<div class="pred-advice"><strong>Recommended Action:</strong> {st_info["action"]}</div>',
                 "</div>",
@@ -610,7 +592,7 @@ if nav_page == "Single-Segment Simulator":
                     for w in extrap_warnings:
                         st.markdown(f"- {w}")
 
-            # ---- Probability Distribution Bar Chart ----
+            # ---- Probability Distribution Bar Chart (Classic Editorial Palette) ----
             with st.container(border=True):
                 fig_prob = go.Figure(
                     go.Bar(
@@ -619,7 +601,7 @@ if nav_page == "Single-Segment Simulator":
                         orientation="h",
                         marker=dict(
                             color=[STATE_STYLE[c]["chart"] for c in CLASS_ORDER],
-                            line=dict(color="#0f172a", width=0.6),
+                            line=dict(color="#DDD6C8", width=0.5),
                         ),
                         text=[f"{p*100:.2f}%" for p in ordered_probs],
                         textposition="outside",
@@ -627,23 +609,23 @@ if nav_page == "Single-Segment Simulator":
                     )
                 )
                 fig_prob.update_layout(
-                    title=dict(text="Class Probability Distribution — predict_proba()", font=dict(size=13.5, color="#0f172a")),
+                    title=dict(text="Class Probability Distribution", font=dict(size=13.5, color="#1C2430")),
                     xaxis=dict(
-                        title=dict(text="Predicted Probability (%)", font=dict(color="#334155")),
+                        title=dict(text="Predicted Probability (%)", font=dict(color="#4B5563")),
                         range=[0, 115],
-                        gridcolor="#e2e8f0",
-                        tickfont=dict(color="#334155"),
+                        gridcolor="#EAE5DC",
+                        tickfont=dict(color="#4B5563"),
                     ),
-                    yaxis=dict(autorange="reversed", tickfont=dict(color="#0f172a")),
+                    yaxis=dict(autorange="reversed", tickfont=dict(color="#1C2430")),
                     height=225,
                     margin=dict(l=10, r=38, t=38, b=24),
-                    paper_bgcolor="#ffffff",
-                    plot_bgcolor="#ffffff",
-                    font=dict(color="#0f172a", size=12),
+                    paper_bgcolor="#FFFFFF",
+                    plot_bgcolor="#FFFFFF",
+                    font=dict(color="#1C2430", size=12),
                 )
                 st.plotly_chart(fig_prob, width="stretch")
 
-            # ---- Normalized 6-Sensor Fingerprint Radar Chart ----
+            # ---- Normalized 6-Sensor Fingerprint Radar Chart (Classic Editorial) ----
             with st.container(border=True):
                 radar_labels = [FEATURE_LABELS[f] for f in FEATURES]
 
@@ -663,8 +645,8 @@ if nav_page == "Single-Segment Simulator":
                                 theta=radar_labels + [radar_labels[0]],
                                 fill="toself",
                                 name=f"Typical {pred_class} Mean",
-                                line=dict(color="#64748b", dash="dot", width=1.8),
-                                fillcolor="rgba(100, 116, 139, 0.10)",
+                                line=dict(color="#8C857B", dash="dot", width=1.7),
+                                fillcolor="rgba(140, 133, 123, 0.10)",
                             )
                         )
 
@@ -673,23 +655,23 @@ if nav_page == "Single-Segment Simulator":
                         r=user_r + [user_r[0]],
                         theta=radar_labels + [radar_labels[0]],
                         fill="toself",
-                        name="Current 6-Sensor Input",
-                        line=dict(color=st_info["chart"], width=2.4),
-                        fillcolor=st_info["fill"],
+                        name="Current Input",
+                        line=dict(color="#2C3E50", width=2.2),
+                        fillcolor="rgba(44, 62, 80, 0.13)",
                     )
                 )
                 fig_radar.update_layout(
-                    title=dict(text="Normalized 6-Sensor Profile (0–100% of Training Scale)", y=0.97, font=dict(size=13.5, color="#0f172a")),
+                    title=dict(text="Normalized 6-Sensor Profile (0–100% Scale)", y=0.97, font=dict(size=13.5, color="#1C2430")),
                     polar=dict(
-                        bgcolor="#f8fafc",
-                        radialaxis=dict(visible=True, range=[0, 100], gridcolor="#cbd5e1", tickfont=dict(color="#475569")),
-                        angularaxis=dict(gridcolor="#cbd5e1", tickfont=dict(color="#0f172a")),
+                        bgcolor="#FAF9F6",
+                        radialaxis=dict(visible=True, range=[0, 100], gridcolor="#DDD6C8", tickfont=dict(color="#5A6473")),
+                        angularaxis=dict(gridcolor="#DDD6C8", tickfont=dict(color="#1C2430")),
                     ),
                     height=330,
                     margin=dict(l=95, r=95, t=72, b=28),
-                    paper_bgcolor="#ffffff",
-                    font=dict(color="#0f172a", size=11),
-                    legend=dict(orientation="h", y=1.12, x=0.5, xanchor="center", font=dict(color="#334155")),
+                    paper_bgcolor="#FFFFFF",
+                    font=dict(color="#1C2430", size=11),
+                    legend=dict(orientation="h", y=1.12, x=0.5, xanchor="center", font=dict(color="#4B5563")),
                 )
                 st.plotly_chart(fig_radar, width="stretch")
 
@@ -700,7 +682,6 @@ if nav_page == "Single-Segment Simulator":
 elif nav_page == "Notebook Results & Figures":
     st.markdown("### Model Evaluation Results & Diagnostic Figures")
 
-    # Build selection explanation dynamically from validation_comparison.csv & test_results.csv
     val_df = nb_data["val_comparison"]
     test_df = nb_data["test_results"]
     if val_df is not None and test_df is not None and "Model" in val_df.columns:
@@ -716,11 +697,19 @@ elif nav_page == "Notebook Results & Figures":
                 f"{r['Model']} (avg **{r['Broken sensor F1 (average)']:.4f}**, worst **{r['Broken sensor F1 (worst)']:.4f}**)"
                 for _, r in other_rows.iterrows()
             )
-            st.info(
-                f"**Why `{model_name}` Was Selected (Computed Live from CSVs):** "
-                f"Candidate models achieved **{norm_f1:.4f}** Normal Validation Macro-F1 and **{tst_f1:.4f}** Test Macro-F1. "
-                f"Under the Broken Sensor Test, **{model_name}** achieved **{brk_avg:.4f}** average / **{brk_worst:.4f}** worst-case Macro-F1, "
-                f"outperforming {others_txt}."
+            st.markdown(
+                "".join([
+                    '<div class="pred-card" style="border-left:3px solid #2C3E50;margin-bottom:16px;">',
+                    f'<div style="font-size:0.86rem;color:#2B3440;line-height:1.5;">'
+                    f'<strong>Model Selection Summary ({model_name}):</strong> '
+                    f'Candidate models achieved <strong>{norm_f1:.4f}</strong> Normal Validation Macro-F1 and '
+                    f'<strong>{tst_f1:.4f}</strong> Test Macro-F1. Under the Broken Sensor Test, '
+                    f'<strong>{model_name}</strong> maintained <strong>{brk_avg:.4f}</strong> average / '
+                    f'<strong>{brk_worst:.4f}</strong> worst-case Macro-F1, outperforming '
+                    f'{others_txt.replace("**", "")}.</div>',
+                    "</div>",
+                ]),
+                unsafe_allow_html=True,
             )
 
     if val_df is not None:
@@ -743,18 +732,18 @@ elif nav_page == "Notebook Results & Figures":
             fig_bs = px.bar(
                 bs_melt, y="Broken Sensor", x="Macro F1", color="Model",
                 barmode="group", orientation="h",
-                title="Broken Sensor Robustness Test (from reports/broken_sensor_results.csv)",
+                title="Broken Sensor Robustness Test (reports/broken_sensor_results.csv)",
                 color_discrete_map={
-                    "Logistic Regression": "#2563eb",
-                    "Decision Tree": "#ea580c",
-                    "Random Forest": "#16a34a",
+                    "Logistic Regression": "#4A6B8A",
+                    "Decision Tree": "#B07D4F",
+                    "Random Forest": "#3D6B59",
                 },
             )
-            fig_bs.update_xaxes(range=[0, 1.06], gridcolor="#e2e8f0")
+            fig_bs.update_xaxes(range=[0, 1.06], gridcolor="#EAE5DC")
             fig_bs.update_yaxes(autorange="reversed")
             fig_bs.update_layout(
-                paper_bgcolor="#ffffff", plot_bgcolor="#f8fafc",
-                font=dict(color="#0f172a"), height=350,
+                paper_bgcolor="#FFFFFF", plot_bgcolor="#FAF9F6",
+                font=dict(color="#1C2430"), height=350,
                 legend=dict(orientation="h", y=-0.18, x=0.5, xanchor="center"),
             )
             st.plotly_chart(fig_bs, width="stretch")

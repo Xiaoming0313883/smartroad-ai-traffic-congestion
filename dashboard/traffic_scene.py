@@ -47,23 +47,23 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
     slow_braking = speed < 22.0 or wait_s > 45.0
     arrow_len = round(5.0 + min(max(speed, 0.0), 80.0) / 80.0 * 18.0, 1)
 
-    # Intersection stop-bar visual cue from wait_s & speed
+    # Intersection stop-bar visual cue from wait_s (muted classic tones)
     if wait_s < 12.0:
-        sig_r, sig_a, sig_g = "#475569", "#475569", "#16a34a"
+        sig_r, sig_a, sig_g = "#5C6470", "#5C6470", "#2F7A57"
     elif wait_s < 35.0:
-        sig_r, sig_a, sig_g = "#475569", "#f59e0b", "#475569"
+        sig_r, sig_a, sig_g = "#5C6470", "#B5832D", "#5C6470"
     else:
-        sig_r, sig_a, sig_g = "#dc2626", "#475569", "#475569"
+        sig_r, sig_a, sig_g = "#A83838", "#5C6470", "#5C6470"
 
-    # VANET Channel Load visual color & radio wave density from cbr, delay_ms, pkt_loss
+    # VANET Channel Load visual color & radio wave density (restrained classic palette)
     if cbr < 25.0:
-        net_col, net_bg, net_status = "#15803d", "#dcfce7", "Low Load"
+        net_col, net_bg, net_status = "#2F6652", "#EEF5F1", "Low Load"
     elif cbr < 55.0:
-        net_col, net_bg, net_status = "#b45309", "#fef3c7", "Moderate Load"
+        net_col, net_bg, net_status = "#8F6A24", "#F8F3E6", "Moderate Load"
     elif cbr < 78.0:
-        net_col, net_bg, net_status = "#c2410c", "#ffedd5", "High Load"
+        net_col, net_bg, net_status = "#9C5430", "#F9EFEA", "High Load"
     else:
-        net_col, net_bg, net_status = "#b91c1c", "#fee2e2", "Saturated"
+        net_col, net_bg, net_status = "#963434", "#F8ECEC", "Saturated"
 
     cbr_bar_w = round(min(max(cbr, 0.0), 100.0) / 100.0 * 124.0, 1)
     # Number of visual dropped-packet 'X' markers (0..6) based on packet_loss_pct
@@ -100,11 +100,11 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
 
     lane_ys = [78.0, 112.0, 146.0]
     car_palettes = [
-        ("#1e3a8a", "#dbeafe"),
-        ("#475569", "#e2e8f0"),
-        ("#0f766e", "#ccfbf1"),
-        ("#7c2d12", "#ffedd5"),
-        ("#374151", "#e5e7eb"),
+        ("#334B63", "#DCE4EC"),
+        ("#58616B", "#E4E7EB"),
+        ("#3B615A", "#D9E8E4"),
+        ("#755543", "#EFE4DC"),
+        ("#4A5058", "#E3E5E8"),
     ]
 
     queued_svg = []
@@ -166,24 +166,23 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
 <meta charset="utf-8">
 <style>
   * {{ box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
-  body {{ margin: 0; padding: 0; background: transparent; color: #0f172a; }}
+  body {{ margin: 0; padding: 0; background: transparent; color: #1C2430; }}
   .scene-card {{
     position: relative;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid #DDD6C8;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
   }}
   .top-strip {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 5px 10px;
-    background: #f1f5f9;
-    border-bottom: 1px solid #e2e8f0;
+    background: #F2EFE9;
+    border-bottom: 1px solid #DDD6C8;
     font-size: 10.6px;
-    color: #334155;
+    color: #374151;
     gap: 6px;
     flex-wrap: wrap;
   }}
@@ -193,46 +192,46 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
     gap: 8px;
     cursor: pointer;
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: 3px;
     border: 1px solid transparent;
     transition: background 0.15s, border-color 0.15s;
   }}
   .strip-group:hover {{
-    background: #ffffff;
-    border-color: #94a3b8;
+    background: #FFFFFF;
+    border-color: #C4BBA9;
   }}
   .status-pill {{
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
+    font-size: 9.8px;
+    font-weight: 600;
+    padding: 1.5px 7px;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: #2C3E50;
+    border: 1px solid #C4BBA9;
   }}
   .status-pill.paused {{
-    background: #fef3c7;
-    color: #92400e;
-    border-color: #fde68a;
+    background: #F8F3E6;
+    color: #7A5B1F;
+    border-color: #D8C59B;
   }}
   svg {{
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 680 / 202;
-    background: #eef2f6;
+    background: #ECEAE4;
     user-select: none;
   }}
   .hover-target {{ cursor: pointer; }}
-  .hover-target:hover {{ filter: brightness(1.06); }}
+  .hover-target:hover {{ filter: brightness(1.05); }}
   .bottom-note {{
     display: flex;
     justify-content: space-between;
     padding: 5px 10px;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
-    font-size: 10.3px;
-    color: #64748b;
+    background: #FAF9F6;
+    border-top: 1px solid #E5E0D8;
+    font-size: 10.2px;
+    color: #6B7280;
     gap: 8px;
   }}
   .tooltip-box {{
@@ -241,21 +240,21 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
     z-index: 50;
     min-width: 205px;
     max-width: min(285px, calc(100% - 16px));
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid #94a3b8;
-    border-top: 3px solid #1e3a8a;
-    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #B8B0A2;
+    border-top: 2px solid #2C3E50;
+    border-radius: 4px;
     padding: 7px 9px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 12px rgba(28, 36, 48, 0.12);
     pointer-events: none;
     font-size: 10.5px;
   }}
   .tt-title {{
     font-weight: 700;
-    color: #1e3a8a;
+    color: #1C2430;
     margin-bottom: 5px;
     padding-bottom: 4px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #E5E0D8;
     font-size: 11px;
   }}
   .tt-row {{
@@ -264,9 +263,9 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
     gap: 10px;
     margin: 3px 0;
   }}
-  .tt-lbl {{ color: #334155; font-weight: 600; }}
-  .tt-val {{ color: #0f172a; font-weight: 700; font-family: Consolas, monospace; }}
-  .tt-sub {{ color: #64748b; font-size: 9.6px; margin-bottom: 3px; }}
+  .tt-lbl {{ color: #374151; font-weight: 600; }}
+  .tt-val {{ color: #1C2430; font-weight: 700; font-family: Consolas, monospace; }}
+  .tt-sub {{ color: #6B7280; font-size: 9.6px; margin-bottom: 3px; }}
 </style>
 </head>
 <body>
@@ -293,35 +292,35 @@ def build_traffic_scene_html(values: dict, train_min: dict, train_max: dict) -> 
 
   <svg id="roadSvg" viewBox="0 0 680 202" preserveAspectRatio="xMidYMid meet">
     <!-- Top & Bottom Shoulders -->
-    <rect x="0" y="0" width="680" height="58" fill="#e7edf3"/>
-    <rect x="0" y="164" width="680" height="38" fill="#e7edf3"/>
+    <rect x="0" y="0" width="680" height="58" fill="#EAE6DF"/>
+    <rect x="0" y="164" width="680" height="38" fill="#EAE6DF"/>
 
     <!-- VANET RSU Tower & Channel Load Panel (Top Shoulder) -->
     <g class="hover-target" data-tip="vanet">
       <!-- RSU Mast & Antenna -->
-      <rect x="16" y="8" width="234" height="43" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-      <line x1="34" y1="43" x2="34" y2="21" stroke="#1e3a8a" stroke-width="2.5"/>
+      <rect x="16" y="8" width="234" height="43" rx="4" fill="#FFFFFF" stroke="#D3CCC0" stroke-width="1"/>
+      <line x1="34" y1="43" x2="34" y2="21" stroke="#2C3E50" stroke-width="2.5"/>
       <circle cx="34" cy="19" r="3.5" fill="{net_col}"/>
       <path d="M 27 21 A 8 8 0 0 1 41 21" fill="none" stroke="{net_col}" stroke-width="1.3"/>
       <path d="M 23 17 A 13 13 0 0 1 45 17" fill="none" stroke="{net_col}" stroke-width="1.1" opacity="0.7"/>
-      <text x="52" y="21" font-size="8.8" font-weight="700" fill="#1e3a8a">VANET RSU WIRELESS CHANNEL</text>
-      <rect x="52" y="26" width="124" height="8" rx="3" fill="#e2e8f0"/>
-      <rect x="52" y="26" width="{cbr_bar_w}" height="8" rx="3" fill="{net_col}"/>
-      <text x="182" y="33.5" font-size="9.5" font-weight="800" fill="{net_col}">{cbr:.1f}%</text>
-      <text x="52" y="45" font-size="8.5" font-weight="600" fill="#475569">Delay: {delay_ms:.1f} ms  •  Loss: {pkt_loss:.1f}% ({net_status})</text>
+      <text x="52" y="21" font-size="8.6" font-weight="700" fill="#1C2430">VANET RSU Channel</text>
+      <rect x="52" y="26" width="124" height="8" rx="2" fill="#E6E1D8"/>
+      <rect x="52" y="26" width="{cbr_bar_w}" height="8" rx="2" fill="{net_col}"/>
+      <text x="182" y="33.5" font-size="9.5" font-weight="700" fill="{net_col}">{cbr:.1f}%</text>
+      <text x="52" y="45" font-size="8.5" font-weight="500" fill="#5A6473">Delay: {delay_ms:.1f} ms  •  Loss: {pkt_loss:.1f}% ({net_status})</text>
     </g>
 
     <!-- Corridor Status Badge (Centered Horizontally at x=340) -->
     <g class="hover-target" data-tip="vanet" transform="translate(268, 14)">
-      <rect x="0" y="0" width="144" height="30" rx="5" fill="{net_bg}" stroke="{net_col}" stroke-width="1"/>
-      <circle cx="14" cy="15" r="4.5" fill="{net_col}"/>
-      <text x="25" y="13.5" font-size="8.3" font-weight="700" fill="{net_col}">V2X RADIO LINK</text>
-      <text x="25" y="24.5" font-size="9.3" font-weight="800" fill="{net_col}">{net_status} ({drop_marks} drops)</text>
+      <rect x="0" y="0" width="144" height="30" rx="4" fill="{net_bg}" stroke="{net_col}" stroke-width="1"/>
+      <circle cx="14" cy="15" r="4" fill="{net_col}"/>
+      <text x="25" y="13.5" font-size="8.2" font-weight="700" fill="{net_col}">V2X Radio Link</text>
+      <text x="25" y="24.5" font-size="9.1" font-weight="700" fill="{net_col}">{net_status} ({drop_marks} drops)</text>
     </g>
 
     <!-- Main 3-Lane Asphalt Carriageway & Cross-Street Intersection -->
-    <rect class="hover-target" data-tip="traffic" x="0" y="58" width="680" height="106" fill="#334155"/>
-    <rect class="hover-target" data-tip="queue" x="582" y="0" width="76" height="202" fill="#334155"/>
+    <rect class="hover-target" data-tip="traffic" x="0" y="58" width="680" height="106" fill="#47505C"/>
+    <rect class="hover-target" data-tip="queue" x="582" y="0" width="76" height="202" fill="#47505C"/>
 
     <!-- Curb Edges -->
     <line x1="0" y1="60" x2="582" y2="60" stroke="#e2e8f0" stroke-width="2"/>
